@@ -1,0 +1,310 @@
+
+.navbar {
+  width: 100%;
+  min-height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: rgba(23, 21, 27, 0.88);
+  border-bottom: 1px solid var(--borde);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.navbar:hover {
+  background: rgba(23, 21, 27, 0.96);
+}
+
+/* LOGO */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--texto);
+  font-family: var(--fuente-titulos);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: translateY(-2px);
+}
+
+.logo > span:first-child {
+  color: var(--rosa);
+}
+
+.logo-punto {
+  margin-left: 2px;
+  color: var(--rosa-claro);
+  font-size: 0.48rem;
+  animation: logoLatido 2s ease-in-out infinite;
+}
+
+/* ENLACES */
+
+.nav-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav-enlaces > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 0;
+
+  color: var(--texto-secundario);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Línea animada */
+
+.nav-enlaces > a:not(.github-link):not(.navbar-cv)::after {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    var(--rosa),
+    var(--rosa-claro)
+  );
+  border-radius: 10px;
+
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+
+.nav-enlaces > a:not(.github-link):not(.navbar-cv):hover::after,
+.nav-enlaces > a.nav-activo::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-enlaces > a:hover {
+  color: var(--rosa-claro);
+  transform: translateY(-2px);
+}
+
+.nav-enlaces > a.nav-activo {
+  color: var(--rosa-claro);
+}
+
+/* GITHUB */
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px !important;
+
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+
+  color: var(--texto-secundario) !important;
+  transition: all 0.3s ease !important;
+}
+
+.github-link:hover {
+  border-color: var(--rosa);
+  background: rgba(189, 130, 158, 0.1);
+  color: var(--rosa-claro) !important;
+  box-shadow: 0 5px 16px rgba(189, 130, 158, 0.12);
+}
+
+/* BOTÓN CV */
+
+.navbar-cv {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px !important;
+
+  border: 1px solid rgba(217, 169, 189, 0.3);
+  border-radius: 9px;
+
+  background: linear-gradient(
+    110deg,
+    var(--rosa),
+    var(--rosa-claro)
+  );
+
+  color: #21151c !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+
+  box-shadow: 0 4px 14px rgba(189, 130, 158, 0.13);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease !important;
+}
+
+.navbar-cv:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 22px rgba(189, 130, 158, 0.27);
+  filter: brightness(1.06);
+}
+
+/* BOTÓN MÓVIL */
+
+.menu-boton {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: rgba(189, 130, 158, 0.08);
+  color: var(--rosa-claro);
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-boton:hover,
+.menu-boton.abierto {
+  border-color: var(--rosa);
+  background: rgba(189, 130, 158, 0.16);
+  transform: rotate(4deg);
+}
+
+/* ACCESIBILIDAD */
+
+.nav-enlaces a:focus-visible,
+.logo:focus-visible,
+.menu-boton:focus-visible {
+  outline: 2px solid var(--rosa-claro);
+  outline-offset: 5px;
+}
+
+/* TABLET Y MÓVIL */
+
+@media (max-width: 1000px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-enlaces {
+    gap: 17px;
+  }
+
+  .nav-enlaces > a {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 850px) {
+  .navbar {
+    min-height: 76px;
+  }
+
+  .menu-boton {
+    display: flex;
+  }
+
+  .nav-enlaces {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 0 6%;
+
+    background: rgba(33, 29, 37, 0.98);
+    border-bottom: 1px solid var(--borde);
+    backdrop-filter: blur(18px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px);
+
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  .nav-enlaces.activo {
+    padding-top: 22px;
+    padding-bottom: 25px;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-enlaces > a {
+    width: fit-content;
+    padding: 10px 0;
+    font-size: 0.92rem;
+  }
+
+  .github-link,
+  .navbar-cv {
+    width: 100%;
+    justify-content: center;
+    margin-top: 7px;
+    padding: 12px !important;
+  }
+}
+
+/* ANIMACIONES */
+
+@keyframes logoLatido {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar *::before,
+  .navbar *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f4edf2;
+  background: #17151b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  /* Fondos */
+  --fondo: #17151b;
+  --fondo-secundario: #211d25;
+  --superficie: #28222c;
+  --superficie-hover: #302631;
+
+  /* Colores de acento */
+  --rosa: #b17993;
+  --rosa-claro: #d9a9bd;
+
+  --menta: #79b8b0;
+  --azul: #91a9d5;
+  --dorado: #e4bd83;
+
+  /* Textos */
+  --texto: #f4edf2;
+  --texto-secundario: #b8acb7;
+  --texto-suave: #918692;
+
+  /* Bordes */
+  --borde: rgba(217, 169, 189, 0.16);
+  --borde-menta: rgba(121, 184, 176, 0.22);
+  --borde-azul: rgba(145, 169, 213, 0.22);
+
+  /* Tipografias */
+  --fuente-principal: 'DM Sans', sans-serif;
+  --fuente-titulos: 'Space Grotesk', sans-serif;
+  --fuente-codigo: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 102px;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-principal);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.seccion {
+  width: 100%;
+  padding: 110px 10%;
+}
+
+section[id] {
+  scroll-margin-top: 102px;
+}
+
+.seccion-etiqueta {
+  color: var(--menta);
+  font-family: var(--fuente-codigo);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.seccion h2,
+.sobre-mi-encabezado h2 {
+  font-family: var(--fuente-titulos);
+}
+
+::selection {
+  background: rgba(121, 184, 176, 0.3);
+  color: var(--texto);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fondo);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #514451;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--menta);
+}
+
+@media (max-width: 850px) {
+  .seccion {
+    padding: 80px 7%;
+  }
+}
+
+@media (max-width: 480px) {
+  .seccion {
+    padding: 65px 6%;
+  }
+}
