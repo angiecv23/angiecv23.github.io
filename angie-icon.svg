@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">angie.dev</title>
+  <desc id="desc">Icono minimalista con una A estilizada en rosa suave y detalles de código sobre fondo oscuro.</desc>
+  <defs>
+    <linearGradient id="rose" x1="18" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9A9BD"/>
+      <stop offset="1" stop-color="#BD829E"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="26" y1="20" x2="100" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="5" y="5" width="118" height="118" rx="30" fill="#17151B"/>
+  <rect x="5.75" y="5.75" width="116.5" height="116.5" rx="29.25" fill="url(#shine)" stroke="#D9A9BD" stroke-opacity=".22" stroke-width="1.5"/>
+
+  <path d="M27 48 17 58l10 10" fill="none" stroke="#91A9D5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m101 48 10 10-10 10" fill="none" stroke="#91A9D5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M42 91 63.5 34 86 91" fill="none" stroke="url(#rose)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 70h25" fill="none" stroke="#D9A9BD" stroke-width="8" stroke-linecap="round"/>
+
+  <circle cx="96" cy="91" r="5" fill="#D9A9BD"/>
+</svg>
